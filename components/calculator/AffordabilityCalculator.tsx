@@ -14,6 +14,7 @@ import {
   calculateAffordability,
   type AffordabilityInputs,
 } from "@/lib/calculators/affordability";
+import { SALARY_BASE } from "@/lib/affordability/salaries";
 import { calculateMortgage } from "@/lib/calculators/mortgage";
 import { useRecordCalculation } from "@/lib/hooks/useCalculatorHistory";
 import { useShareableUrl } from "@/lib/hooks/useShareableUrl";
@@ -26,19 +27,20 @@ const TERMS = [
   { value: "15", label: "15 years" },
 ] as const;
 
+/** Same assumptions as the salary pages, so their figures always match. */
 function makeDefaults(income: number) {
   return {
     income,
-    debts: 0,
-    down: 20,
-    rate: 7,
-    term: 30,
-    tax: 1.1,
-    ins: 1_800,
-    hoa: 0,
-    pmi: 0.5,
-    front: 28,
-    back: 36,
+    debts: SALARY_BASE.monthlyDebts,
+    down: SALARY_BASE.downPaymentPct,
+    rate: SALARY_BASE.rate,
+    term: SALARY_BASE.termYears,
+    tax: SALARY_BASE.propertyTaxPct,
+    ins: SALARY_BASE.insurancePerYear,
+    hoa: SALARY_BASE.hoaPerMonth,
+    pmi: SALARY_BASE.pmiPct,
+    front: SALARY_BASE.housingRatioPct,
+    back: SALARY_BASE.totalDtiPct,
   };
 }
 

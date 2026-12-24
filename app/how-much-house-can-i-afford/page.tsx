@@ -5,6 +5,7 @@ import {
   affordFor,
   roundPrice,
   SALARIES,
+  SALARY_BASE,
   salarySlug,
 } from "@/lib/affordability/salaries";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -24,8 +25,11 @@ export default function AffordBySalaryPage() {
       intro={
         <p>
           Home prices you can afford at common salaries, using the 28/36
-          guideline with 20% down, a 30-year loan at 7%, 1.1% property tax,
-          $1,800 a year for insurance and no other debts.
+          guideline with {SALARY_BASE.downPaymentPct}% down, a{" "}
+          {SALARY_BASE.termYears}-year loan at {SALARY_BASE.rate}%,{" "}
+          {SALARY_BASE.propertyTaxPct}% property tax,{" "}
+          {formatCurrency(SALARY_BASE.insurancePerYear)} a year for insurance
+          and no other debts.
         </p>
       }
       lastUpdated="2026-10-22"

@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           below, and you can opt out of personalized ads.
         </p>
       }
-      lastUpdated="2026-10-28"
+      lastUpdated="2026-12-24"
     >
       <h2>Who we are</h2>
       <p>
@@ -107,6 +107,14 @@ export default function PrivacyPage() {
         cookies are used, through a consent message that meets Google&apos;s
         requirements. You can change your choice at any time from the link in
         that message.
+      </p>
+
+      <h2>Global Privacy Control</h2>
+      <p>
+        If your browser sends a Global Privacy Control signal, the site treats
+        it as a request to opt out, wherever you are. Advertising and analytics
+        cookies stay off and ads are not personalized. Ads may still appear,
+        chosen by the page you are reading.
       </p>
 
       <h2>Your choices</h2>

@@ -13,7 +13,7 @@ export interface Band {
 
 export const SDLT_RATES = {
   effectiveFrom: "2025-04-01",
-  lastChecked: "2026-10-22",
+  lastChecked: "2026-12-24",
   standard: [
     { upTo: 125_000, rate: 0 },
     { upTo: 250_000, rate: 2 },

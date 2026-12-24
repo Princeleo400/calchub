@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import {
   calculatorPath,
   calculatorsByCategory,
@@ -66,9 +67,12 @@ export function Footer() {
   );
 }
 
-// Cached so the page stays static; refreshes on each deploy.
+// Cached so the page stays static. The "days" profile rechecks the year once a
+// day, so it rolls over within a day of New Year. Without a cacheLife, the
+// default profile would revalidate every page every 15 minutes.
 async function CopyrightYear() {
   "use cache";
+  cacheLife("days");
   return new Date().getFullYear();
 }
 

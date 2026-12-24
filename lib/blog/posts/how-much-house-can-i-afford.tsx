@@ -4,22 +4,11 @@ import {
   calculateAffordability,
   type AffordabilityInputs,
 } from "@/lib/calculators/affordability";
+import { SALARY_BASE } from "@/lib/affordability/salaries";
 import type { Post } from "@/lib/blog/types";
 import { formatCurrency } from "@/lib/utils";
 
-const base: AffordabilityInputs = {
-  annualIncome: 70_000,
-  monthlyDebts: 0,
-  downPaymentPct: 20,
-  rate: 7,
-  termYears: 30,
-  propertyTaxPct: 1.1,
-  insurancePerYear: 1_800,
-  hoaPerMonth: 0,
-  pmiPct: 0.5,
-  housingRatioPct: 28,
-  totalDtiPct: 36,
-};
+const base: AffordabilityInputs = { ...SALARY_BASE, annualIncome: 70_000 };
 
 const incomes = [50_000, 70_000, 100_000, 150_000];
 const byIncome = incomes.map((annualIncome) => ({
@@ -45,8 +34,9 @@ function Body() {
 
       <h2>The short answer</h2>
       <p>
-        With no other debts, a 20% down payment and a 7% rate, a{" "}
-        {formatCurrency(base.annualIncome)} salary supports a home of about{" "}
+        With no other debts, a {base.downPaymentPct}% down payment and a{" "}
+        {base.rate}% rate, a {formatCurrency(base.annualIncome)} salary supports
+        a home of about{" "}
         <strong>{formatCurrency(exampleResult.maxHomePrice)}</strong>. That
         keeps the full monthly payment, including property tax and insurance,
         near {formatCurrency(exampleResult.monthlyPayment)}, or 28% of gross
@@ -84,9 +74,11 @@ function Body() {
 
       <h2>What you can afford by income</h2>
       <p>
-        This table applies the 28/36 rule with a 20% down payment, a 30-year
-        loan at 7%, property tax of 1.1% a year and $1,800 a year for insurance.
-        The last column assumes a $600 monthly car or student loan payment.
+        This table applies the 28/36 rule with a {base.downPaymentPct}% down
+        payment, a {base.termYears}-year loan at {base.rate}%, property tax of{" "}
+        {base.propertyTaxPct}% a year and{" "}
+        {formatCurrency(base.insurancePerYear)} a year for insurance. The last
+        column assumes a $600 monthly car or student loan payment.
       </p>
       <DataTable
         headers={[
@@ -128,10 +120,11 @@ function Body() {
       </p>
       <h3>Your down payment</h3>
       <p>
-        Putting 10% down instead of 20% lowers the price you can afford at the
-        same income to about {formatCurrency(ex10Down.maxHomePrice)}, because
-        more of the payment goes to a bigger loan and to private mortgage
-        insurance (PMI). The upside is needing far less cash upfront:{" "}
+        Putting 10% down instead of {base.downPaymentPct}% lowers the price you
+        can afford at the same income to about{" "}
+        {formatCurrency(ex10Down.maxHomePrice)}, because more of the payment
+        goes to a bigger loan and to private mortgage insurance (PMI). The
+        upside is needing far less cash upfront:{" "}
         {formatCurrency(ex10Down.downPayment)} instead of{" "}
         {formatCurrency(exampleResult.downPayment)}.
       </p>
@@ -185,7 +178,7 @@ export const post: Post = {
   faqs: [
     {
       question: "How much house can I afford on $70,000 a year?",
-      answer: `With no other debts, 20% down and a 7% rate, about ${formatCurrency(exampleResult.maxHomePrice)}, using the common guideline of spending no more than 28% of gross income on housing. Other debts, a smaller down payment or higher taxes lower that figure.`,
+      answer: `With no other debts, ${base.downPaymentPct}% down and a ${base.rate}% rate, about ${formatCurrency(exampleResult.maxHomePrice)}, using the common guideline of spending no more than 28% of gross income on housing. Other debts, a smaller down payment or higher taxes lower that figure.`,
     },
     {
       question: "What is the 28/36 rule?",
