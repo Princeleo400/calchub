@@ -9,6 +9,7 @@ import {
   parseSalarySlug,
   roundPrice,
   SALARIES,
+  SALARY_BASE,
   salarySlug,
 } from "@/lib/affordability/salaries";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -30,7 +31,7 @@ export async function generateMetadata({
   const price = roundPrice(affordFor(income).maxHomePrice);
   return buildMetadata({
     title: `How Much House Can I Afford on ${formatCurrency(income)} a Year?`,
-    description: `On a ${short(income)} salary you can afford a home of about ${formatCurrency(price)} with 20% down at 7%. See prices by down payment, rate and debts, and run your own numbers.`,
+    description: `On a ${short(income)} salary you can afford a home of about ${formatCurrency(price)} with ${SALARY_BASE.downPaymentPct}% down at ${SALARY_BASE.rate}%. See prices by down payment, rate and debts, and run your own numbers.`,
     path: `/how-much-house-can-i-afford/${salary}`,
     hasOwnSocialImage: true,
   });
@@ -64,7 +65,7 @@ export default async function SalaryPage({
   const faqs: FaqItem[] = [
     {
       question: `How much house can I afford on ${formatCurrency(income)} a year?`,
-      answer: `About ${formatCurrency(price)}, assuming 20% down, a 30-year loan at 7%, no other debts, and spending no more than 28% of your gross income (${formatCurrency(main.housingBudget)} a month) on housing including tax and insurance.`,
+      answer: `About ${formatCurrency(price)}, assuming ${SALARY_BASE.downPaymentPct}% down, a ${SALARY_BASE.termYears}-year loan at ${SALARY_BASE.rate}%, no other debts, and spending no more than 28% of your gross income (${formatCurrency(main.housingBudget)} a month) on housing including tax and insurance.`,
     },
     {
       question: `What mortgage payment can I afford on ${short(income)}?`,
@@ -91,8 +92,9 @@ export default async function SalaryPage({
       intro={
         <p>
           On a {formatCurrency(income)} salary you can afford a home of about{" "}
-          <strong>{formatCurrency(price)}</strong>, with 20% down, a 7% rate and
-          no other debts. Change any number below to see your own answer.
+          <strong>{formatCurrency(price)}</strong>, with{" "}
+          {SALARY_BASE.downPaymentPct}% down, a {SALARY_BASE.rate}% rate and no
+          other debts. Change any number below to see your own answer.
         </p>
       }
       lastReviewed="2026-10-22"
@@ -125,8 +127,9 @@ export default async function SalaryPage({
 
           <h2>Home price by down payment and rate</h2>
           <p>
-            With no other debts, a 30-year loan, 1.1% property tax and $1,800 a
-            year for insurance:
+            With no other debts, a {SALARY_BASE.termYears}-year loan,{" "}
+            {SALARY_BASE.propertyTaxPct}% property tax and{" "}
+            {formatCurrency(SALARY_BASE.insurancePerYear)} a year for insurance:
           </p>
           <DataTable
             headers={["Down payment", ...RATES.map((rate) => `At ${rate}%`)]}
@@ -149,7 +152,8 @@ export default async function SalaryPage({
             payment buys slightly less house because of the bigger loan and PMI,
             but needs far less cash:{" "}
             {formatCurrency(roundPrice(lowDown.downPayment))} at 3.5% down
-            versus {formatCurrency(roundPrice(main.downPayment))} at 20%.
+            versus {formatCurrency(roundPrice(main.downPayment))} at{" "}
+            {SALARY_BASE.downPaymentPct}%.
           </p>
 
           <h2>If you have other debts</h2>

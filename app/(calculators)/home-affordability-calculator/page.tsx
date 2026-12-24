@@ -5,6 +5,7 @@ import {
   affordFor,
   roundPrice,
   SALARIES,
+  SALARY_BASE,
   salarySlug,
 } from "@/lib/affordability/salaries";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -98,10 +99,10 @@ export default function HomeAffordabilityPage() {
 
           <h2>A worked example</h2>
           <p>
-            On {formatCurrency(75_000)} a year with no other debts, 20% down and
-            a 7% rate, the 28% limit allows{" "}
-            {formatCurrency(exampleResult.housingBudget)} a month, which
-            supports a home of about{" "}
+            On {formatCurrency(75_000)} a year with no other debts,{" "}
+            {SALARY_BASE.downPaymentPct}% down and a {SALARY_BASE.rate}% rate,
+            the 28% limit allows {formatCurrency(exampleResult.housingBudget)} a
+            month, which supports a home of about{" "}
             {formatCurrency(roundPrice(exampleResult.maxHomePrice))}. Add a $500
             car payment and the 36% total limit takes over, cutting the budget
             to {formatCurrency(exDebt.housingBudget)} and the price to about{" "}
@@ -127,7 +128,10 @@ export default function HomeAffordabilityPage() {
           </p>
 
           <h2>By salary</h2>
-          <p>Quick answers at 20% down and a 7% rate, with no other debts:</p>
+          <p>
+            Quick answers at {SALARY_BASE.downPaymentPct}% down and a{" "}
+            {SALARY_BASE.rate}% rate, with no other debts:
+          </p>
           <ul>
             {SALARIES.map((salary) => (
               <li key={salary}>

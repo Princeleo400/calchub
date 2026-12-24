@@ -77,8 +77,8 @@ After approval:
 
 ## 5. Keep the numbers current
 
-- [ ] UK stamp duty: recheck the rates after each UK Budget (next one:
-      28 October 2026). Rates live in `SDLT_RATES` in
+- [ ] UK stamp duty: recheck the rates after each UK Budget (the
+      28 October 2026 Budget made no change). Rates live in `SDLT_RATES` in
       `lib/calculators/stampDuty.ts`.
 - [ ] Canada stress test: recheck the qualifying rate rules and CMHC premiums
       in `CANADA_RULES` in `lib/calculators/stressTest.ts` a few times a year.
