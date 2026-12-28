@@ -97,7 +97,7 @@ const faqs: FaqItem[] = [
   },
   {
     question: "How does rent relief work?",
-    answer: `You can deduct 20% of the rent you pay in a year, up to ${naira(NIGERIA_TAX_ACT_2025.rentReliefCap)}. You must declare the actual rent you pay, and your employer or the tax authority may ask for proof. Homeowners who pay no rent cannot claim it.`,
+    answer: `You can deduct 20% of the rent you pay in a year, up to ${naira(NIGERIA_TAX_ACT_2025.rentReliefCap)}. You must declare the actual rent you pay, and your employer or the tax authority may ask for proof. If you share a home, claim only your share of the rent. Rent paid for more than one year at once is spread across those years. Homeowners who pay no rent cannot claim it.`,
   },
   {
     question: "Do minimum wage earners pay tax?",
@@ -145,7 +145,7 @@ export default function PayeCalculatorPage() {
           other deductions, and see how it compares with the old rules.
         </p>
       }
-      lastReviewed="2026-10-26"
+      lastReviewed="2026-12-28"
       faqs={faqs}
       sources={sources}
       guide={
