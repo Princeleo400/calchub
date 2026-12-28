@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { getCalculator, regionLabels } from "@/lib/calculators/registry";
 import { site } from "@/lib/site";
@@ -20,10 +21,12 @@ const colors = {
 /**
  * Inter, from assets/fonts (SIL Open Font License). "use cache" keeps the
  * file reads inside the build's cache, so every preview image is generated
- * once at build time instead of on each request.
+ * once at build time instead of on each request. The font files never change,
+ * so "max" keeps the default profile from refreshing them every 15 minutes.
  */
 async function loadFonts() {
   "use cache";
+  cacheLife("max");
   const fontDirectory = join(process.cwd(), "assets/fonts");
   const [regularFont, boldFont] = await Promise.all([
     readFile(join(fontDirectory, "Inter-Regular.woff")),
